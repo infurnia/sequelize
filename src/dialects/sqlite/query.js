@@ -125,6 +125,10 @@ class Query extends AbstractQuery {
           } else {
             model = this.options.model;
           }
+          // a raw select with no model (Model.count, aggregates) has no table to map its columns to: keep the value as read
+          if (!model) {
+            return value;
+          }
 
           const tableName = model.getTableName().toString().replace(/`/g, '');
           const tableTypes = columnTypes[tableName] || {};
